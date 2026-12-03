@@ -28,34 +28,4 @@ struct RGB {
             .b = std::lerp(b, other.b, t),
         };
     }
-
-    static constexpr RGB from_hsv(const HSV& hsv) {
-        const auto c = hsv.v * hsv.s;
-        const auto x = c * (1 - std::abs(std::fmod(hsv.h / 60, 2.) - 1));
-        const auto m = hsv.v - c;
-
-        RGB result{};
-
-        // The HSV color wheel is divided into 6 sectors:
-        // < 60 - red to yellow,
-        // < 120 - yellow to green,
-        // < 180 - green to cyan,
-        // < 240 - cyan to blue,
-        // < 300 - blue to magenta
-        // < 360 - magenta back to red again.
-        if (hsv.h < 60.)
-            result = {c, x, 0.};
-        else if (hsv.h < 120.)
-            result = {x, c, 0.};
-        else if (hsv.h < 180.)
-            result = {0., c, x};
-        else if (hsv.h < 240.)
-            result = {0., x, c};
-        else if (hsv.h < 300.)
-            result = {x, 0., c};
-        else
-            result = {c, 0., x};
-
-        return {result.r + m, result.g + m, result.b + m};
-    }
 };

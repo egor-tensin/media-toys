@@ -43,7 +43,7 @@ RGB ThisApp::random_color() {
         .s = std::sin(SDL_randf() * SDL_PI_F / 2 + SDL_PI_F / 4),
         .v = std::sin(SDL_randf() * SDL_PI_F / 2 + SDL_PI_F / 4),
     };
-    return RGB::from_hsv(hsv);
+    return hsv.to_rgb();
 }
 
 SDL_AppResult ThisApp::iterate(float counter) {

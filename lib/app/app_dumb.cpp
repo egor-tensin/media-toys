@@ -76,5 +76,5 @@ void DumbApp::fill(const RGB& rgb) const {
 }
 
 void DumbApp::fill(const HSV& hsv) const {
-    fill(RGB::from_hsv(hsv));
+    fill(hsv.to_rgb());
 }
