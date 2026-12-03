@@ -37,7 +37,7 @@ SDL_AppResult ThisApp::iterate(float counter) {
     // in the range of [0, 1] for [0, Pi] in a smooth curve.
 
     fill(rgb);
-    return SDL_APP_CONTINUE;
+    return DumbApp::iterate(counter);
 }
 
 App* App::get() {

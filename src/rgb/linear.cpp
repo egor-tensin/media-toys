@@ -73,7 +73,7 @@ SDL_AppResult ThisApp::iterate(float counter) {
     // SDL_Log("rgb: %f %f %f", rgb[0], rgb[1], rgb[2]);
 
     fill(rgb);
-    return SDL_APP_CONTINUE;
+    return DumbApp::iterate(counter);
 }
 
 App* App::get() {

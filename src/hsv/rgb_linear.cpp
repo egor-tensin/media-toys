@@ -41,7 +41,7 @@ SDL_AppResult ThisApp::iterate(float counter) {
     };
 
     fill(color);
-    return SDL_APP_CONTINUE;
+    return DumbApp::iterate(counter);
 }
 
 App* App::get() {

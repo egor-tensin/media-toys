@@ -48,7 +48,7 @@ SDL_AppResult ThisApp::iterate(float counter) {
     const auto new_color = this_color.lerp(next_color, t);
 
     fill(new_color);
-    return SDL_APP_CONTINUE;
+    return DumbApp::iterate(counter);
 };
 
 App* App::get() {

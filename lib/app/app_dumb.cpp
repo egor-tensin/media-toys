@@ -39,6 +39,7 @@ SDL_AppResult DumbApp::init(int argc, char** argv) {
 }
 
 SDL_AppResult DumbApp::iterate(float) {
+    SDL_RenderPresent(renderer);
     return SDL_APP_CONTINUE;
 }
 
@@ -66,11 +67,14 @@ void DumbApp::fill(const std::array<float, 3>& rgb) const {
 
 void DumbApp::fill(const RGB& rgb) const {
     SDL_SetRenderDrawColorFloat(renderer, rgb.r, rgb.g, rgb.b, SDL_ALPHA_OPAQUE_FLOAT);
-
     SDL_RenderClear(renderer);
-    SDL_RenderPresent(renderer);
 }
 
 void DumbApp::fill(const HSV& hsv) const {
     fill(hsv.to_rgb());
+}
+
+void DumbApp::draw_rect(const SDL_FRect& rect, const RGB& rgb) const {
+    SDL_SetRenderDrawColorFloat(renderer, rgb.r, rgb.g, rgb.b, SDL_ALPHA_OPAQUE_FLOAT);
+    SDL_RenderFillRect(renderer, &rect);
 }

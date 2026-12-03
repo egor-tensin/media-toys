@@ -10,6 +10,14 @@ struct RGB {
     float g = 0.;
     float b = 0.;
 
+    // clang-format off
+    static constexpr RGB black() { return RGB{0., 0., 0.,}; }
+    static constexpr RGB white() { return RGB{1., 1., 1.,}; }
+    static constexpr RGB red()   { return RGB{1., 0., 0.,}; }
+    static constexpr RGB green() { return RGB{0., 1., 0.,}; }
+    static constexpr RGB blue()  { return RGB{0., 0., 1.,}; }
+    // clang-format on
+
     static constexpr RGB from_hex(uint32_t hex_color) {
         return {
             .r = static_cast<float>((hex_color >> 16) & 0xFF) / 255.,

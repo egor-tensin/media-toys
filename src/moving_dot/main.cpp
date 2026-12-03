@@ -15,7 +15,7 @@ public:
 
 private:
     void update(float);
-    SDL_AppResult render();
+    void render();
 
     float fps = 60.;
 
@@ -72,9 +72,8 @@ void ThisApp::update(float delta) {
     point_y = std::clamp(point_y + shift_y, 0.f, window_height - point_size);
 }
 
-SDL_AppResult ThisApp::render() {
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE_FLOAT);
-    SDL_RenderClear(renderer);
+void ThisApp::render() {
+    fill(RGB::black());
 
     SDL_FRect rect{
         .x = point_x,
@@ -83,11 +82,7 @@ SDL_AppResult ThisApp::render() {
         .h = point_size,
     };
 
-    SDL_SetRenderDrawColorFloat(renderer, 0., 1.0, 0., SDL_ALPHA_OPAQUE_FLOAT);
-    SDL_RenderFillRect(renderer, &rect);
-
-    SDL_RenderPresent(renderer);
-    return SDL_APP_CONTINUE;
+    draw_rect(rect, RGB::green());
 }
 
 SDL_AppResult ThisApp::iterate(float counter) {
@@ -103,7 +98,8 @@ SDL_AppResult ThisApp::iterate(float counter) {
     last_counter = counter;
 
     update(delta);
-    return render();
+    render();
+    return DumbApp::iterate(counter);
 }
 
 App* App::get() {

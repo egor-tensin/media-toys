@@ -24,6 +24,8 @@ public:
     void fill(const RGB&) const;
     void fill(const HSV&) const;
 
+    void draw_rect(const SDL_FRect&, const RGB&) const;
+
 protected:
     static constexpr size_t MIN_WINDOW_SIZE = 10;
     static constexpr size_t MAX_WINDOW_SIZE = 10000;

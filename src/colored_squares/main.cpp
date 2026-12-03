@@ -55,8 +55,7 @@ SDL_AppResult ThisApp::iterate(float counter) {
     const auto rect_height = (static_cast<float>(window_height) - margin) / grid_height;
     const auto rect_width = (static_cast<float>(window_width) - margin) / grid_width;
 
-    SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE_FLOAT);
-    SDL_RenderClear(renderer);
+    fill(RGB::white());
 
     for (size_t i = 0; i < grid_height; ++i) {
         for (size_t j = 0; j < grid_width; ++j) {
@@ -75,13 +74,11 @@ SDL_AppResult ThisApp::iterate(float counter) {
 
             const auto rgb = random_color();
 
-            SDL_SetRenderDrawColorFloat(renderer, rgb.r, rgb.g, rgb.b, SDL_ALPHA_OPAQUE_FLOAT);
-            SDL_RenderFillRect(renderer, &rect);
+            draw_rect(rect, rgb);
         }
     }
 
-    SDL_RenderPresent(renderer);
-    return SDL_APP_CONTINUE;
+    return DumbApp::iterate(counter);
 }
 
 App* App::get() {
