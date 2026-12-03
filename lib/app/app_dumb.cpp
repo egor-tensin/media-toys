@@ -60,19 +60,15 @@ SDL_AppResult DumbApp::handle_event(SDL_Event* event) {
 
 void DumbApp::quit(SDL_AppResult) {}
 
-void DumbApp::fill(float r, float g, float b) const {
-    SDL_SetRenderDrawColorFloat(renderer, r, g, b, SDL_ALPHA_OPAQUE_FLOAT);
-
-    SDL_RenderClear(renderer);
-    SDL_RenderPresent(renderer);
-}
-
 void DumbApp::fill(const std::array<float, 3>& rgb) const {
-    fill(rgb[0], rgb[1], rgb[2]);
+    fill(RGB{rgb[0], rgb[1], rgb[2]});
 }
 
 void DumbApp::fill(const RGB& rgb) const {
-    fill(rgb.r, rgb.g, rgb.b);
+    SDL_SetRenderDrawColorFloat(renderer, rgb.r, rgb.g, rgb.b, SDL_ALPHA_OPAQUE_FLOAT);
+
+    SDL_RenderClear(renderer);
+    SDL_RenderPresent(renderer);
 }
 
 void DumbApp::fill(const HSV& hsv) const {

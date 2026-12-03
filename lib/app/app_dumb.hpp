@@ -20,7 +20,6 @@ public:
     SDL_AppResult handle_event(SDL_Event*) override;
     void quit(SDL_AppResult) override;
 
-    void fill(float, float, float) const;
     void fill(const std::array<float, 3>&) const;
     void fill(const RGB&) const;
     void fill(const HSV&) const;
